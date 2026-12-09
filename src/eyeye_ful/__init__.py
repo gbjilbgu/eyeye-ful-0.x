@@ -350,7 +350,7 @@ I only need that... if I have that... my life will never be happier than this da
             #print(a)
         self.calculate_output()
 
-    def train_the_eyeye(self,times,mode = 0,opt = 0, li =[], di = [], outspec = "sigsoft", hidspec = "sigsoft",Md=0,Rd=0):
+    def train_the_eyeye(self,times,mode = 0,opt = 0, li =[], di = [], outspec = "sigsoft", hidspec = "sigsoft",Md=0,Rd=0,nerf=1):
         """Aight lil bro we are here, this func will train the eyeye
     times:Pretty useless, so you should always set times=1
     mode: Setting it to 1 let the func return dw,db,k
@@ -381,10 +381,10 @@ I only need that... if I have that... my life will never be happier than this da
                         for k in range(1,self.nonel[i]+1):
                             dwi = self.calculatedwb(i,self.nonel[i]*j-(self.nonel[i]-k),opt = opt, li = li,outspec = outspec, hidspec = hidspec)
                             self.dw.append(dwi)
-                            sqsum += dwi**2
+                            sqsum += (nerf*dwi)**2
                         dbi = self.calculatedwb(i,self.nonel[i]*j,1,opt = opt, li = li, outspec = outspec, hidspec = hidspec)
                         self.db.append(dbi)
-                        sqsum += dbi**2
+                        sqsum += (nerf*dbi)**2
                 sqsum = sqrt(sqsum)
                 k = delta(sqsum,M=Md,R=Rd)
                 indexa = 0
